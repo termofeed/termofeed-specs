@@ -1,6 +1,6 @@
 # Termofeed — Requisitos funcionais
 
-Versão 1.0 · 2026-11-18
+Versão 1.1 · 2026-11-30
 
 Atores: **Criador** (cria e controla a sala), **Participante** (entra na sala e reage) e **Sistema** (ações automáticas).
 
@@ -240,11 +240,11 @@ ID: RF-020
 
 Título: Atualizar resumo em tempo real
 
-Descrição: O sistema deve enviar o resumo atualizado aos participantes conectados quando as reações mudarem o resumo.
+Descrição: O sistema deve enviar o resumo atualizado aos participantes conectados quando o resumo mudar, por uma reação nova ou por uma reação que saiu da janela.
 
 Ator: Participante
 
-Critérios de aceite: Dado que o participante está conectado ao WebSocket, quando a sala recebe reações, então o participante recebe `summary.updated` com as janelas `30s`, `1m` e `5m`, e no máximo 1 mensagem a cada 2 segundos.
+Critérios de aceite: Dado que o participante está conectado ao WebSocket, quando a sala recebe reações, então o participante recebe `summary.updated` com as janelas `30s`, `1m` e `5m`, e no máximo 1 mensagem a cada 2 segundos. Dado que uma reação saiu de uma janela e não houve reação nova, então o participante também recebe `summary.updated`. Dado que a sala tem reações, quando outro participante se conecta, então o sistema não apaga reações, e quem já estava e quem chegou veem o mesmo ranking na mesma janela.
 
 ---
 

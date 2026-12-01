@@ -39,5 +39,19 @@ Adicione ou atualize testes unitários/de componente garantindo que a estrutura 
 -----------------------------------------------------
 
 - Centralize o emoji no meio da bunda do termômetro
-- Descubra por que sempre que alguém se conecta o ranking é resetado
 - Veja por que há tantos erros nos outros diretórios se o local está funcionando normalmente com as atualizações ao rodar make up
+
+-----------------------------------------------------
+
+Prompt de Correção: Ranking desatualizado quando um participante se conecta (termofeed-back)
+
+Comportamento observado: quando alguém se conecta, o ranking parece ser zerado.
+
+Comportamento esperado (RF-020):
+
+- A conexão de um participante não apaga reações.
+- O servidor envia `summary.updated` quando reações saem das janelas de 30 s, 1 min ou 5 min, mesmo sem reação nova.
+- Quem já estava e quem chegou veem o mesmo ranking na mesma janela.
+- O limite de 1 mensagem a cada 2 segundos continua válido.
+
+Entregáveis: correção no servidor e teste automático com relógio falso.

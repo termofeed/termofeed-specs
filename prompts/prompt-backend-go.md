@@ -73,7 +73,7 @@ Decisões de projeto:
 - O criador também é um participante. O `hostToken` só dá o poder de estender e encerrar.
 - Intervalo entre reações: por participante, definido na sala. Em violação, responda `429` com `Retry-After` e `retryAfterSeconds`.
 - Resumo: janelas `30s`, `1m`, `5m` e `all`. O ranking fica em ordem decrescente. Em empate, ordene pela ordem da paleta da sala. O emoji dominante é `null` quando não há reações.
-- `summary.updated`: no máximo 1 mensagem a cada 2 s por sala (agrupe as mudanças).
+- `summary.updated`: no máximo 1 mensagem a cada 2 s por sala (agrupe as mudanças). Envie também quando reações saírem de uma janela, mesmo sem reação nova. A conexão de um participante não apaga reações.
 - Extensão: de 5 a 60 minutos por pedido. Duração total máxima de 480 minutos.
 - Encerramento: idempotente. Depois de `room.closed`, feche todas as conexões da sala.
 - Retenção: 24 h depois do encerramento a sala responde `410`, e o sistema apaga os dados em até 1 h.
